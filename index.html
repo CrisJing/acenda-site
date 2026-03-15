@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acenda - Find the Best Deal for Your Perfect Holiday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:#333;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+
+/* ===== HEADER ===== */
+.header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);box-shadow:0 1px 8px rgba(0,0,0,0.06);padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#1a1a2e}
+.logo span{color:#e8590c}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{font-size:14px;font-weight:500;color:#555;transition:color 0.2s}
+.nav a:hover{color:#e8590c}
+.header-actions{display:flex;gap:12px;align-items:center}
+.btn-login{padding:8px 20px;border-radius:20px;font-size:13px;font-weight:500;background:transparent;border:1.5px solid #ddd;color:#333;transition:all 0.2s}
+.btn-login:hover{border-color:#e8590c;color:#e8590c}
+.btn-register{padding:8px 20px;border-radius:20px;font-size:13px;font-weight:600;background:#e8590c;color:#fff;transition:all 0.2s}
+.btn-register:hover{background:#d14e0a}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;padding:4px}
+.hamburger span{width:24px;height:2px;background:#333;border-radius:2px;transition:0.3s}
+
+/* ===== HERO ===== */
+.hero{position:relative;height:85vh;min-height:500px;max-height:750px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:70px}
+.hero-bg{position:absolute;inset:0;background:url('images/hero.jpg') center/cover no-repeat}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.35) 0%,rgba(0,0,0,0.15) 50%,rgba(0,0,0,0.4) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:0 20px;max-width:800px}
+.hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.15;margin-bottom:16px;text-shadow:0 2px 20px rgba(0,0,0,0.3)}
+.hero-content p{font-size:clamp(16px,2vw,20px);font-weight:300;opacity:0.92;margin-bottom:32px}
+
+/* ===== SEARCH BAR ===== */
+.search-bar{background:#fff;border-radius:16px;padding:8px;display:flex;align-items:center;box-shadow:0 8px 40px rgba(0,0,0,0.18);max-width:900px;margin:0 auto;flex-wrap:wrap}
+.search-field{flex:1;min-width:140px;padding:12px 16px;border-right:1px solid #eee;position:relative}
+.search-field:last-of-type{border-right:none}
+.search-field label{display:block;font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
+.search-field input,.search-field select{width:100%;border:none;font-size:14px;font-family:inherit;color:#333;background:transparent;outline:none}
+.search-field input::placeholder{color:#bbb}
+.search-btn{background:#e8590c;color:#fff;border-radius:12px;padding:14px 32px;font-size:15px;font-weight:600;white-space:nowrap;transition:background 0.2s;flex-shrink:0}
+.search-btn:hover{background:#d14e0a}
+
+/* ===== SECTION COMMON ===== */
+.section{padding:80px 5%}
+.section-header{text-align:center;margin-bottom:48px}
+.section-header h2{font-family:'Playfair Display',serif;font-size:clamp(26px,3.5vw,38px);color:#1a1a2e;margin-bottom:8px}
+.section-header p{color:#888;font-size:15px}
+.see-all{display:inline-block;margin-top:16px;color:#e8590c;font-weight:600;font-size:14px}
+
+/* ===== POPULAR DESTINATIONS ===== */
+.destinations{background:#fafbfc}
+.dest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:1000px;margin:0 auto}
+.dest-card{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:16/10;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+.dest-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.dest-card:hover img{transform:scale(1.05)}
+.dest-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.7) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#fff}
+.dest-overlay h3{font-size:26px;font-weight:700;margin-bottom:4px}
+.dest-meta{display:flex;align-items:center;gap:12px;font-size:13px;opacity:0.9}
+.dest-meta .rating{display:flex;align-items:center;gap:4px}
+.dest-meta .price{margin-left:auto;font-weight:600;font-size:15px}
+
+/* ===== FEATURES ===== */
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:1000px;margin:0 auto}
+.feature-card{text-align:center;padding:32px 20px;border-radius:16px;transition:box-shadow 0.3s}
+.feature-card:hover{box-shadow:0 4px 24px rgba(0,0,0,0.08)}
+.feature-icon{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px}
+.feature-icon.green{background:#e8f5e9;color:#2e7d32}
+.feature-icon.blue{background:#e3f2fd;color:#1565c0}
+.feature-icon.orange{background:#fff3e0;color:#e65100}
+.feature-icon.purple{background:#f3e5f5;color:#7b1fa2}
+.feature-card h3{font-size:15px;font-weight:600;margin-bottom:6px;color:#1a1a2e}
+.feature-card p{font-size:13px;color:#888;line-height:1.5}
+
+/* ===== PARTNER LOGOS ===== */
+.partners{background:#fff;padding:40px 5%}
+.partners-track{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;max-width:1100px;margin:0 auto;opacity:0.5}
+.partner-logo{font-size:22px;font-weight:700;color:#666;letter-spacing:1px;white-space:nowrap}
+.partner-logo.tui{color:#c0392b}
+.partner-logo.marriott{color:#8b1a1a}
+.partner-logo.holiday-inn{color:#006633}
+.partner-logo.radisson{color:#003876}
+.partner-logo.ihg{color:#003b73}
+.partner-logo.easyjet{color:#ff6600}
+.partner-logo.barcelo{color:#003366}
+
+/* ===== BLOG ===== */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1100px;margin:0 auto}
+.blog-card{border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.06);transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;background:#fff}
+.blog-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,0.12)}
+.blog-img{aspect-ratio:16/10;overflow:hidden}
+.blog-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.blog-card:hover .blog-img img{transform:scale(1.05)}
+.blog-gradient{aspect-ratio:16/10;display:flex;align-items:center;padding:28px;color:#fff}
+.blog-gradient.blue{background:linear-gradient(135deg,#1e3a5f 0%,#3a7bd5 100%)}
+.blog-gradient p{font-size:15px;line-height:1.6;font-weight:400}
+.blog-body{padding:20px 24px 24px}
+.blog-body h3{font-size:17px;font-weight:600;color:#1a1a2e;margin-bottom:6px;line-height:1.4}
+.blog-body .blog-meta{font-size:12px;color:#aaa}
+
+/* ===== TESTIMONIAL ===== */
+.testimonial{background:linear-gradient(135deg,#f59e0b 0%,#ea580c 100%);padding:80px 5%;text-align:center;color:#fff}
+.testimonial-inner{max-width:700px;margin:0 auto}
+.testimonial-stars{font-size:24px;margin-bottom:20px;letter-spacing:4px}
+.testimonial blockquote{font-size:clamp(18px,2.5vw,24px);font-weight:400;line-height:1.6;margin-bottom:28px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;justify-content:center;gap:14px}
+.testimonial-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.5)}
+.testimonial-author-info{text-align:left}
+.testimonial-author-info strong{display:block;font-size:15px}
+.testimonial-author-info span{font-size:13px;opacity:0.85}
+
+/* ===== DOWNLOAD APP ===== */
+.download{background:linear-gradient(135deg,#0f2b46 0%,#1e5799 50%,#2989d8 100%);padding:80px 5%;color:#fff}
+.download-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:60px}
+.download-text{flex:1;max-width:500px}
+.download-text h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);margin-bottom:16px;line-height:1.2}
+.download-text p{font-size:15px;opacity:0.85;margin-bottom:32px;line-height:1.7}
+.download-buttons{display:flex;gap:16px;flex-wrap:wrap}
+.store-btn{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:12px 24px;color:#fff;transition:background 0.2s}
+.store-btn:hover{background:rgba(255,255,255,0.25)}
+.store-btn .store-icon{font-size:24px}
+.store-btn .store-text{text-align:left}
+.store-btn .store-text small{display:block;font-size:10px;opacity:0.8}
+.store-btn .store-text span{font-size:15px;font-weight:600}
+.download-phone{flex:0 0 auto;max-width:320px}
+.download-phone img{border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+
+/* ===== FOOTER ===== */
+.footer{background:#1a1a2e;color:#ccc;padding:60px 5% 30px}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:40px;margin-bottom:40px}
+.footer-brand .logo{margin-bottom:12px}
+.footer-brand p{font-size:13px;line-height:1.7;opacity:0.7;max-width:280px}
+.footer-col h4{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;color:#fff}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{font-size:13px;opacity:0.65;transition:opacity 0.2s}
+.footer-col ul li a:hover{opacity:1;color:#e8590c}
+.footer-social{display:flex;gap:12px;margin-top:16px}
+.footer-social a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background 0.2s}
+.footer-social a:hover{background:#e8590c}
+.footer-bottom{max-width:1100px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{font-size:12px;opacity:0.5}
+.footer-payments{display:flex;gap:12px;align-items:center}
+.footer-payments span{font-size:20px;opacity:0.5}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+.features-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+.download-inner{flex-direction:column;text-align:center}
+.download-buttons{justify-content:center}
+}
+@media(max-width:768px){
+.nav{display:none}
+.hamburger{display:flex}
+.dest-grid{grid-template-columns:1fr}
+.blog-grid{grid-template-columns:1fr}
+.search-bar{flex-direction:column;gap:0}
+.search-field{border-right:none;border-bottom:1px solid #eee;padding:10px 16px}
+.search-btn{width:100%;margin-top:4px;border-radius:12px;padding:14px}
+.features-grid{grid-template-columns:1fr;gap:16px}
+.hero{height:70vh;min-height:420px}
+.footer-grid{grid-template-columns:1fr}
+.footer-bottom{flex-direction:column;text-align:center}
+.partners-track{gap:24px}
+.partner-logo{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+<a href="#" class="logo">acenda</a>
+<nav class="nav">
+<a href="#">Hotels</a>
+<a href="#">Flights</a>
+<a href="#">Holiday packages</a>
+<a href="#">Things to do</a>
+</nav>
+<div class="header-actions">
+<button class="btn-login">Login</button>
+<button class="btn-register">Register</button>
+<button class="hamburger" aria-label="Menu">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-bg"></div>
+<div class="hero-content">
+<h1>Find the best deal for your perfect holiday</h1>
+<p>Search and compare prices on thousands of hotels, flights, and holiday packages worldwide</p>
+<div class="search-bar">
+<div class="search-field">
+<label>Destination</label>
+<input type="text" placeholder="Where are you going?">
+</div>
+<div class="search-field">
+<label>Check in</label>
+<input type="text" placeholder="Add date" onfocus="this.type='date'" onblur="this.type='text'">
+</div>
+<div class="search-field">
+<label>Check out</label>
+<input type="text" placeholder="Add date" onfocus="this.type='date'" onblur="this.type='text'">
+</div>
+<div class="search-field">
+<label>Guests</label>
+<input type="number" placeholder="2 adults, 0 children" min="1" value="2">
+</div>
+<button class="search-btn">Search</button>
+</div>
+</div>
+</section>
+
+<!-- POPULAR DESTINATIONS -->
+<section class="section destinations">
+<div class="section-header">
+<h2>Popular destinations</h2>
+<p>Explore our most sought-after destinations</p>
+<a href="#" class="see-all">See all destinations →</a>
+</div>
+<div class="dest-grid">
+<div class="dest-card">
+<img src="images/miami.jpg" alt="Miami beach and skyline" loading="lazy">
+<div class="dest-overlay">
+<h3>Miami</h3>
+<div class="dest-meta">
+<span class="rating">★★★★★ <span style="margin-left:4px">4.8</span></span>
+<span class="price">From $150/night</span>
+</div>
+</div>
+</div>
+<div class="dest-card">
+<img src="images/dubai.jpg" alt="Dubai sunset and cityscape" loading="lazy">
+<div class="dest-overlay">
+<h3>Dubai</h3>
+<div class="dest-meta">
+<span class="rating">★★★★★ <span style="margin-left:4px">4.9</span></span>
+<span class="price">From $200/night</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="background:#fff">
+<div class="features-grid">
+<div class="feature-card">
+<div class="feature-icon green">💰</div>
+<h3>Low price guarantee</h3>
+<p>Find a lower price? We'll match it and give you an extra 10% off</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon blue">🔒</div>
+<h3>Secure payment</h3>
+<p>Your transactions are protected with industry-leading encryption</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon orange">🎧</div>
+<h3>Dedicated support</h3>
+<p>24/7 customer support to assist you anytime, anywhere</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon purple">🏆</div>
+<h3>Award winning service</h3>
+<p>Recognized for excellence in travel booking experiences</p>
+</div>
+</div>
+</section>
+
+<!-- PARTNER LOGOS -->
+<section class="partners">
+<div class="partners-track">
+<span class="partner-logo tui">TUI</span>
+<span class="partner-logo marriott">Marriott</span>
+<span class="partner-logo holiday-inn">HOLIDAY INN</span>
+<span class="partner-logo radisson">RADISSON</span>
+<span class="partner-logo ihg">IHG</span>
+<span class="partner-logo easyjet">easyJet holidays</span>
+<span class="partner-logo barcelo">BARCELÓ</span>
+</div>
+</section>
+
+<!-- BLOG -->
+<section class="section" style="background:#fafbfc">
+<div class="section-header">
+<h2>Travel tips & guides</h2>
+<p>Insider knowledge to make your trips unforgettable</p>
+<a href="#" class="see-all">Read more articles →</a>
+</div>
+<div class="blog-grid">
+<div class="blog-card">
+<div class="blog-gradient blue">
+<p>Get off the beaten path and experience the world in a whole new way! Here's how to make the most of your journey...</p>
+</div>
+<div class="blog-body">
+<h3>Deciding between a cruise or an all-inclusive resort?</h3>
+<span class="blog-meta">Travel Guide • 5 min read</span>
+</div>
+</div>
+<div class="blog-card">
+<div class="blog-img">
+<img src="images/blog-road.jpg" alt="Road trip adventure" loading="lazy">
+</div>
+<div class="blog-body">
+<h3>10 travel hacks that will save you money</h3>
+<span class="blog-meta">Tips & Tricks • 4 min read</span>
+</div>
+</div>
+<div class="blog-card">
+<div class="blog-img">
+<img src="images/blog-luxury.jpg" alt="Luxury hotel" loading="lazy">
+</div>
+<div class="blog-body">
+<h3>Best Luxury Hotel Experiences of 2024</h3>
+<span class="blog-meta">Hotels • 6 min read</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+<div class="testimonial-inner">
+<div class="testimonial-stars">★★★★★</div>
+<blockquote>"Acenda made planning our honeymoon so effortless! We found an amazing deal on a Bali resort that was 40% cheaper than anywhere else. The customer support was incredible too."</blockquote>
+<div class="testimonial-author">
+<img src="images/avatar.jpg" alt="Sarah Johnson" class="testimonial-avatar">
+<div class="testimonial-author-info">
+<strong>Sarah Johnson</strong>
+<span>Traveler from London, UK</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DOWNLOAD APP -->
+<section class="download">
+<div class="download-inner">
+<div class="download-text">
+<h2>Download our mobile app</h2>
+<p>Book hotels, flights, and experiences on the go. Get exclusive mobile-only deals and manage your bookings with ease.</p>
+<div class="download-buttons">
+<a href="#" class="store-btn">
+<span class="store-icon">🍎</span>
+<div class="store-text">
+<small>Download on the</small>
+<span>App Store</span>
+</div>
+</a>
+<a href="#" class="store-btn">
+<span class="store-icon">▶️</span>
+<div class="store-text">
+<small>Get it on</small>
+<span>Google Play</span>
+</div>
+</a>
+</div>
+</div>
+<div class="download-phone">
+<img src="images/phone-app.jpg" alt="Acenda mobile app" loading="lazy">
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-grid">
+<div class="footer-brand">
+<div class="logo">acenda</div>
+<p>Your trusted travel companion. Compare and book hotels, flights, and holiday packages at the best prices worldwide.</p>
+<div class="footer-social">
+<a href="#" aria-label="Facebook">f</a>
+<a href="#" aria-label="Twitter">𝕏</a>
+<a href="#" aria-label="Instagram">📷</a>
+<a href="#" aria-label="LinkedIn">in</a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Popular Destinations</h4>
+<ul>
+<li><a href="#">Miami</a></li>
+<li><a href="#">Dubai</a></li>
+<li><a href="#">Bali</a></li>
+<li><a href="#">Paris</a></li>
+<li><a href="#">Tokyo</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Support</h4>
+<ul>
+<li><a href="#">Help Center</a></li>
+<li><a href="#">Contact Us</a></li>
+<li><a href="#">FAQs</a></li>
+<li><a href="#">Cancellation Policy</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Company</h4>
+<ul>
+<li><a href="#">About Us</a></li>
+<li><a href="#">Careers</a></li>
+<li><a href="#">Press</a></li>
+<li><a href="#">Blog</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2024 Acenda. All rights reserved. | Privacy Policy | Terms of Service</p>
+<div class="footer-payments">
+<span>💳</span><span>🏦</span><span>📱</span>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
